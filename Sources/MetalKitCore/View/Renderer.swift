@@ -32,6 +32,11 @@ public final class Renderer: NSObject {
     mtkView.delegate = self
     mtkView.colorPixelFormat = .bgra8Unorm
   }
+  public func makeExample(){
+    addPass(TriangleRenderPass(graphicsDevice: graphicsDevice,
+                               pipelineCache: pipelineCache,
+                               colorPixelFormat: .bgra8Unorm))
+  }
   /// Публичный доступ к графу — пользователь библиотеки добавляет свои проходы отсюда.
   public func addPass(_ pass: RenderPass) {
     renderGraph.addPass(pass)
