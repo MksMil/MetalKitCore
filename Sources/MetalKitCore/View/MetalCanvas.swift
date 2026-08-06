@@ -27,7 +27,7 @@ public typealias ViewRepresentable = UIViewRepresentable
 #endif
 
 public struct MetalViewRepresentable: ViewRepresentable {
-    @Binding var metalView: MTKView
+    @Binding public var metalView: MTKView
     
 #if os(macOS)
   public func makeNSView(context: Context) -> some NSView {
