@@ -1,48 +1,43 @@
 import SwiftUI
 import MetalKit
 
-#if os(iOS)
-import UIKit
-public typealias PlatformViewRepresentable = UIViewRepresentable
-#else
-import AppKit
-public typealias PlatformViewRepresentable = NSViewRepresentable
+struct MetalCanvas: View {
+    @State private var metalView = MTKView()
+    @State private var renderer: Renderer?
+    var body: some View {
+      MetalViewRepresentable(metalView: $metalView)
+          .onAppear {
+            renderer = Renderer(mtkView: metalView)
+          }
+    }
+}
+
+#if os(macOS)
+typealias ViewRepresentable = NSViewRepresentable
+#elseif os(iOS)
+typealias ViewRepresentable = UIViewRepresentable
 #endif
 
-public struct MetalCanvas: PlatformViewRepresentable {
-
-    public final class Coordinator {
-        public var renderer: Renderer?
+struct MetalViewRepresentable: ViewRepresentable {
+    @Binding var metalView: MTKView
+    
+#if os(macOS)
+    func makeNSView(context: Context) -> some NSView {
+        metalView
     }
-
-    private let includeExampleTrianglePass: Bool
-
-    public init(includeExampleTrianglePass: Bool = true) {
-        self.includeExampleTrianglePass = includeExampleTrianglePass
+    func updateNSView(_ uiView: NSViewType, context: Context) {
+        updateMetalView()
     }
-
-    public func makeCoordinator() -> Coordinator {
-        Coordinator()
+#elseif os(iOS)
+    func makeUIView(context: Context) -> MTKView {
+        metalView
     }
-
-    private func makeConfiguredView(context: Context) -> MTKView {
-        let view = MTKView()
-        view.preferredFramesPerSecond = 60
-        view.enableSetNeedsDisplay = false
-        context.coordinator.renderer = Renderer(mtkView: view, includeExampleTrianglePass: includeExampleTrianglePass)
-        view.delegate = context.coordinator.renderer
-        return view
+    
+    func updateUIView(_ uiView: MTKView, context: Context) {
+        updateMetalView()
     }
-
-    #if os(iOS)
-    public func makeUIView(context: Context) -> MTKView {
-        makeConfiguredView(context: context)
+#endif
+    
+    func updateMetalView() {
     }
-    public func updateUIView(_ uiView: MTKView, context: Context) {}
-    #else
-    public func makeNSView(context: Context) -> MTKView {
-        makeConfiguredView(context: context)
-    }
-    public func updateNSView(_ nsView: MTKView, context: Context) {}
-    #endif
 }

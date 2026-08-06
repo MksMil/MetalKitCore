@@ -12,7 +12,7 @@ public final class Renderer: NSObject, MTKViewDelegate {
     /// includeExampleTrianglePass: по умолчанию true, чтобы "из коробки" что-то
     /// отрисовывалось. В реальном приложении ставь false и регистрируй свои
     /// проходы через `renderGraph`.
-    public init?(mtkView: MTKView, includeExampleTrianglePass: Bool = true) {
+    public init?(mtkView: MTKView) {
         guard let graphicsDevice = GraphicsDevice() else { return nil }
         self.graphicsDevice = graphicsDevice
         self.pipelineCache = PipelineStateCache(graphicsDevice: graphicsDevice)
@@ -25,14 +25,14 @@ public final class Renderer: NSObject, MTKViewDelegate {
         mtkView.colorPixelFormat = .bgra8Unorm
         mtkView.depthStencilPixelFormat = .invalid
 
-        if includeExampleTrianglePass {
-            let trianglePass = TriangleRenderPass(
-                graphicsDevice: graphicsDevice,
-                pipelineCache: pipelineCache,
-                colorPixelFormat: mtkView.colorPixelFormat
-            )
-            renderGraph.addPass(trianglePass)
-        }
+//        if includeExampleTrianglePass {
+//            let trianglePass = TriangleRenderPass(
+//                graphicsDevice: graphicsDevice,
+//                pipelineCache: pipelineCache,
+//                colorPixelFormat: mtkView.colorPixelFormat
+//            )
+//            renderGraph.addPass(trianglePass)
+//        }
     }
 
     /// Публичный доступ к графу — пользователь библиотеки добавляет свои проходы отсюда.
