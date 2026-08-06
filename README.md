@@ -5,8 +5,7 @@ render pass builder, generic buffer, простой render graph.
 
 ## Установка
 
-**Xcode:** File → Add Package Dependencies → вставить URL git-репозитория
-после публикации (см. ниже).
+**Xcode:** File → Add Package Dependencies → вставить URL git-репозитория https://github.com/MksMil/MetalKitCore
 
 **Package.swift:**
 ```swift
