@@ -1,15 +1,15 @@
 import MetalKit
 
 public final class Renderer: NSObject {
-  private let graphicsDevice: GraphicsDevice
-  private let pipelineCache: PipelineStateCache
-  private let renderGraph: RenderGraph
-  private let frameSemaphore: FrameSemaphore
+  public let graphicsDevice: GraphicsDevice
+  public let pipelineCache: PipelineStateCache
+  public let renderGraph: RenderGraph
+  public let frameSemaphore: FrameSemaphore
   
-  private var frameIndex: Int = 0
-  private var lastFrameTime: CFTimeInterval = CACurrentMediaTime()
+  public var frameIndex: Int = 0
+  public var lastFrameTime: CFTimeInterval = CACurrentMediaTime()
   
-  var mtkView: MTKView?
+  public var mtkView: MTKView?
   
   public init?(mtkView: MTKView?) {
     
