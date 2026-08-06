@@ -1,15 +1,23 @@
 import SwiftUI
 import MetalKit
 
-struct MetalCanvas: View {
-    @State private var metalView = MTKView()
-    @State private var renderer: Renderer?
-    var body: some View {
-      MetalViewRepresentable(metalView: $metalView)
-          .onAppear {
-            renderer = Renderer(mtkView: metalView)
-          }
+public struct MetalCanvas: View {
+  @State private var metalView: MTKView
+  @State private var renderer: Renderer?
+  
+  public init(metalView: MTKView = MTKView(), renderer: Renderer?) {
+    self.metalView = metalView
+    if let renderer{
+      self.renderer = renderer
+      renderer.assignMtkView(metalView)
+    } else {
+      self.renderer = Renderer(mtkView: metalView)
     }
+  }
+  
+  public var body: some View {
+    MetalViewRepresentable(metalView: $metalView)
+  }
 }
 
 #if os(macOS)
